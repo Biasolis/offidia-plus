@@ -4,6 +4,7 @@ i18n.js
 i18n-en.js
 i18n-pt.js
 demo-en.js
+demo-pt.js
 icons-data.js
 icons.js
 logo.js
