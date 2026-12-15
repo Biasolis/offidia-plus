@@ -241,6 +241,12 @@ npx playwright-core install chromium
 NODE_PATH=~/offidia-pw/node_modules node tools/test.mjs   # execute na raiz do repositório
 ```
 
+## Apoie o projeto
+
+Se o offidia-plus foi útil para você, considere um café:
+
+[![Buy Me a Coffee](https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png)](https://buymeacoffee.com/biasolileonardo)
+
 ## Créditos
 
 - Projeto original: [cr545l/offidia](https://github.com/cr545l/offidia) — toda a base, arquitetura e funcionalidades
