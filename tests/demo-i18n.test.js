@@ -101,6 +101,27 @@ withDoc('demo-edited.html', DOC.replace('단순한 것이 오래 간다.', '단�
       await T.ctx.close()
     }
     {
+      const T = await open('demo.html', 'pt-BR')
+      eq('pt: 데모를 포르투갈어(브라질)로 옮긴다', await T.ev('[S.doc.title, S.doc.pages[0].title, document.title, dirty()]'), ['demonstração offidia', 'Primeiros passos', 'Primeiros passos — demonstração offidia', false])
+      const left = await T.ev('(docText(S.doc).match(/.{0,30}[가-힣]+.{0,30}/g) || []).slice(0, 8)')
+      ok(!left.length, 'pt: 옮긴 문서 전체에 한글이 없다', left)
+      const fxPt = JSON.parse(await T.ev(FX))
+      eq('pt: 수식(prop 이름을 옮긴 식)의 숫자는 한국어와 같다', fxPt.map((col) => col.map((v) => (v != null && /^[\d.]+$/.test(v) ? v : typeof v))), fxKo.map((col) => col.map((v) => (v != null && /^[\d.]+$/.test(v) ? v : typeof v))))
+      ok(fxPt.flat().some((v) => /Mais da metade|Aprovado/.test(v)), 'pt: 수식의 글도 옮긴다', fxPt)
+      const asset = await T.ev(`[decodeURIComponent(escape(atob(S.doc.assets['img-hero'].split(',')[1]))), atob(S.doc.assets['avatar-1'].split(',')[1]).includes('>A<'), decodeURIComponent(escape(atob(S.doc.assets['file-csv'].split(',')[1])))]`)
+      ok(asset[0].includes('Notas em um único arquivo') && asset[1] && asset[2].includes('Ana Clara') && !HANGUL.test(asset.join('')), 'pt: 글자가 든 그림 · CSV도 포르투갈어판으로 바꾼다', asset[0].slice(-120))
+      const bad = []
+      for (const id of ['p-start', 'p-demo', 'p-dm-proj', 'p-dm-tasks', 'p-help-page', 'p-help-db', 'p-help-keys']) {
+        await T.page.evaluate((id) => { location.hash = '#p/' + id }, id)
+        await T.page.waitForTimeout(250)
+        const lines = (await T.page.evaluate(() => document.body.innerText)).split('\n').filter((l) => HANGUL.test(l))
+        if (lines.length) bad.push([id, lines.slice(0, 3)])
+      }
+      ok(!bad.length, 'pt: 데모 페이지 화면에 한글이 없다', bad)
+      ok(!T.errs.length, 'pt: no console errors', T.errs)
+      await T.ctx.close()
+    }
+    {
       const T = await open('demo.html', 'ko-KR', () => localStorage.setItem('offidia:lang', '"en"'))
       eq('저장한 언어 설정(영어)을 따른다', await T.ev('[S.doc.title, S.doc.pages[0].title]'), ['offidia demo', 'Getting started'])
       // 기억한 파일 핸들로 다시 잇기(부팅 · ✏️ 편집): file:// 의 저장소는 모든 HTML이 함께 쓰므로 같은 이름 · 같은 docId의
