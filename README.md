@@ -13,6 +13,7 @@ sem servidor, sem instalação, sem conta, sem assinatura.
 [![Último lançamento](https://img.shields.io/github/v/release/Biasolis/offidia-plus?label=lançamento&color=2383e2)](https://github.com/Biasolis/offidia-plus/releases/latest)
 ![Um arquivo](https://img.shields.io/badge/app-um%20arquivo%20HTML-555)
 ![Dependências de runtime: 0](https://img.shields.io/badge/dependências%20de%20runtime-0-2ea44f)
+[![Buy Me a Coffee](https://img.shields.io/badge/apoiar-Buy%20Me%20a%20Coffee-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/biasolileonardo)
 
 </div>
 
