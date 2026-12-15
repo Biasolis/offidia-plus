@@ -1,0 +1,28 @@
+/* 블록·글자 색 (노션 팔레트). 문서에는 이름(red, red_bg …)만 저장한다. */
+:root{
+  --t-gray:#787774;--t-brown:#9f6b53;--t-orange:#d9730d;--t-yellow:#cb912f;--t-green:#448361;--t-blue:#337ea9;--t-purple:#9065b0;--t-pink:#c14c8a;--t-red:#d44c47;
+  --b-gray:#f1f1ef;--b-brown:#f4eeee;--b-orange:#fbecdd;--b-yellow:#fbf3db;--b-green:#edf3ec;--b-blue:#e7f3f8;--b-purple:#f6f3f9;--b-pink:#faf1f5;--b-red:#fdebec;
+}
+@media (prefers-color-scheme:dark){:root{
+  --t-gray:#9b9b9b;--t-brown:#ba856f;--t-orange:#c77d48;--t-yellow:#ca9849;--t-green:#529e72;--t-blue:#5e87c9;--t-purple:#9d68d3;--t-pink:#d15796;--t-red:#df5452;
+  --b-gray:#2f2f2f;--b-brown:#4a3228;--b-orange:#5c3b23;--b-yellow:#564328;--b-green:#243d30;--b-blue:#143a4e;--b-purple:#3c2d49;--b-pink:#4e2c3c;--b-red:#522e2a;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+/* 탐색과 조작에 쓰는 UI. 문서 본문과 패널 안의 읽기 콘텐츠는 선택할 수 있다. */
+:where(button,select,[role="button"],[role="tab"],[role="menuitem"]):not(:where(.page *)),
+:where(.sidebar,.topbar,.banner,.toast,.page-tools,.fmtbar,.menu,.hint-tip,.modal.search,.peek-bar,.db-bar,.ai-top,.cm-row,
+  .modal>h2,.modal label,.xp-head,.dbpop label,.dbpop .sec,.dbpop .row>.lb,.dbpop .oi,.dbpop .ptog){
+  -webkit-user-select:none;user-select:none;
+}
+:where(input,textarea,[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"]){
+  -webkit-user-select:text;user-select:text;
+}
+::selection{background:var(--sel)}
+/* 높이는 지금 보이는 화면(dvh). 모바일에서 100vh는 주소창이 숨었을 때의 높이라 화면보다 길어 문서 전체가 스크롤되고,
+   좁은 화면의 서랍(사이드바)이 그만큼 위로 밀려 머리 줄이 잘리고 아래에 빈 띠가 생긴다. dvh를 모르는 브라우저는 100vh */
+#app{display:flex;height:100vh;height:100dvh;overflow:hidden}
+
