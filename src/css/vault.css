@@ -1,0 +1,33 @@
+/* Cofres: tela de boas-vindas e seletor */
+body.vault-locked{overflow:hidden}
+.vault-welcome{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);overflow:auto}
+.vault-card{position:relative;width:min(520px,100%);padding:36px 32px 28px;border-radius:14px;background:var(--bg);box-shadow:var(--shadow)}
+.vault-card h1{margin:0 0 6px;font-size:30px;letter-spacing:-.5px}
+.vault-lead{margin:0 0 18px;color:var(--muted);line-height:1.55}
+.vault-warn{margin:0 0 14px;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,var(--warn) 12%,transparent);font-size:14px;line-height:1.5}
+.vault-note{margin:18px 0 0;color:var(--faint);font-size:13px;line-height:1.5}
+.vault-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;font-size:15px}
+.vault-close:hover{background:var(--hover)}
+.vault-list{display:flex;flex-direction:column;gap:6px;margin:0 0 18px;max-height:260px;overflow:auto}
+.vault-item{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vault-item.current{border-color:var(--accent)}
+.vault-open{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vault-open:hover{background:var(--hover)}
+.vault-open small{color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vault-forget{width:38px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--faint);cursor:pointer}
+.vault-forget:hover{background:var(--hover);color:var(--danger)}
+.vault-actions{display:flex;gap:10px;flex-wrap:wrap}
+.vault-actions button{flex:1 1 180px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;cursor:pointer}
+.vault-actions button:hover:not(:disabled){background:var(--hover)}
+.vault-actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.vault-actions button.primary:hover:not(:disabled){filter:brightness(1.08);background:var(--accent)}
+.vault-actions button:disabled{opacity:.5;cursor:not-allowed}
+.modal .vault-name-input{width:100%;box-sizing:border-box;margin:6px 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;font:inherit}
+.modal .vault-demo{margin-top:6px;font-size:14px}
+
+/* Layout compartilhado dos diálogos longos (importar do Notion, dividir documento…) */
+.modal.cl-modal{width:min(560px,100%);max-height:88vh;display:flex;flex-direction:column}
+.modal.cl-modal>.cl-form{overflow:auto;min-height:0;flex:1 1 auto;margin:0 -6px;padding:0 6px}
+.modal.cl-modal>h2,.modal.cl-modal>.acts{flex:none}
+.cl-form{gap:12px}
+.cl-form .x-row select{min-width:180px}

@@ -1,15 +1,15 @@
 ﻿// ---- Documento inicial (demo) em português: src/doc.json coreano → português --------------------------
 DEMO_I18N.pt = {
-  src: '144939:1xqw84fyv4n',
+  src: '144953:2a73t8ho48t',
   t: {
     // 문서
     'offidia 데모': 'demonstração offidia',
 
     // p-start 시작하기
     '시작하기': 'Primeiros passos',
-    'offidia는 <b>HTML 파일 하나</b>가 곧 노트 앱입니다. 문서와 뷰어, 편집기가 모두 이 파일 안에 들어 있어요.': 'offidia é um app de notas em <b>um único arquivo HTML</b>. O documento, o visualizador e o editor estão todos dentro deste arquivo.',
-    '소스 코드와 최신 버전은 <a href="https://github.com/cr545l/offidia">GitHub (cr545l/offidia)</a>에 있습니다.': 'O código-fonte e a versão mais recente estão no <a href="https://github.com/Biasolis/offidia-plus">GitHub (Biasolis/offidia-plus)</a>.',
-    '오른쪽 위 <b>편집</b> 버튼을 누르고 지금 열려 있는 이 HTML 파일을 선택하면, 이후의 모든 변경이 이 파일에 실시간으로 저장됩니다. (Chrome · Edge)': 'Clique em <b>Editar</b> no canto superior direito e escolha este arquivo HTML aberto. A partir daí, todas as alterações são salvas neste arquivo em tempo real. (Chrome · Edge)',
+    'offidia는 <b>HTML 파일 하나</b>가 곧 노트 앱입니다. 문서와 뷰어, 편집기가 모두 이 파일 안에 들어 있어요.': 'offidia é um app de notas que guarda tudo em <b>cofres</b>: pastas no seu computador com suas páginas em <code>.json</code> e cópias legíveis em <code>.md</code>. O arquivo offidia.html contém só o aplicativo.',
+    '소스 코드와 최신 버전은 <a href="https://github.com/Biasolis/offidia-plus">GitHub (Biasolis/offidia-plus)</a>에 있습니다.': 'O código-fonte e a versão mais recente estão no <a href="https://github.com/Biasolis/offidia-plus">GitHub (Biasolis/offidia-plus)</a>.',
+    '오른쪽 위 <b>편집</b> 버튼을 누르고 지금 열려 있는 이 HTML 파일을 선택하면, 이후의 모든 변경이 이 파일에 실시간으로 저장됩니다. (Chrome · Edge)': 'Na primeira abertura, crie um <b>cofre</b> (ou abra uma pasta que já seja um cofre). A partir daí, todas as alterações são salvas na pasta do cofre em tempo real. (Chrome · Edge)',
     '편집 모드에서': 'No modo de edição',
     '글자를 선택하면 서식 도구가 나타납니다. <code>Ctrl+B</code> <code>Ctrl+I</code> <code>Ctrl+U</code> <code>Ctrl+E</code>(코드) <code>Ctrl+K</code>(링크)': 'Selecione texto para abrir a barra de formatação. <code>Ctrl+B</code> <code>Ctrl+I</code> <code>Ctrl+U</code> <code>Ctrl+E</code> (código) <code>Ctrl+K</code> (link)',
     '<code>/</code> 를 입력하면 블록 메뉴가 열립니다. 이어서 이름을 치면 걸러집니다. 색도 여기서 바꿉니다: <code>/빨강</code> <code>/파랑 배경</code> <code>/기본</code>': 'Digite <code>/</code> para abrir o menu de blocos e continue digitando para filtrar. As cores também mudam aqui: <code>/vermelho</code> <code>/fundo azul</code> <code>/padrão</code>',
@@ -18,14 +18,14 @@ DEMO_I18N.pt = {
     '<code>[[</code> 또는 <code>@</code> 로 페이지 링크, <code>@오늘</code> <code>@내일 15:00</code> <code>@12/25</code> 로 날짜(알림을 걸 수 있습니다), <code>:smile:</code> 처럼 <code>:</code> 뒤에 이름을 쳐 이모지를 넣습니다.': 'Use <code>[[</code> ou <code>@</code> para links de página, <code>@hoje</code> <code>@amanhã 15:00</code> <code>@12/25</code> para datas (você pode definir lembretes) e <code>:</code> + nome como <code>:smile:</code> para emojis.',
     '<code>Tab</code> · <code>Shift+Tab</code> 으로 들여쓰고, 왼쪽 ⋮⋮ 손잡이로 블록을 끌어 옮기거나 메뉴(색 · 댓글 · 전환 · 복제 · 블록 링크 복사)를 엽니다. 다른 블록의 옆으로 끌면 다단이 됩니다.': 'Recue com <code>Tab</code> · <code>Shift+Tab</code>. Arraste a alça ⋮⋮ à esquerda para mover um bloco ou clique para abrir o menu (cor · comentário · converter · duplicar · copiar link). Arraste um bloco para ao lado de outro para criar colunas.',
     '<code>Ctrl+Z</code> 실행 취소 · <code>Ctrl+Shift+Z</code> 다시 실행 · <code>Ctrl+P</code> 페이지 검색 · <code>Ctrl+S</code> 바로 저장 · <code>Ctrl+Shift+/</code> 단축키 전체 보기': '<code>Ctrl+Z</code> desfazer · <code>Ctrl+Shift+Z</code> refazer · <code>Ctrl+P</code> buscar páginas · <code>Ctrl+S</code> salvar agora · <code>Ctrl+Shift+/</code> todos os atalhos',
-    '실시간 파일 저장': 'Salvamento em tempo real',
-    '편집 모드에 처음 들어갈 때 한 번, 이 HTML 파일을 골라 쓰기 권한을 줍니다.': 'Na primeira vez que entrar no modo de edição, escolha este arquivo HTML uma vez para conceder permissão de escrita.',
-    '입력할 때마다 잠시 뒤 파일의 <b>문서 블록만</b> 다시 씁니다. 앱 코드는 바이트 그대로 둡니다.': 'Após cada edição, <b>apenas o bloco do documento</b> do arquivo é reescrito. O código do app permanece byte a byte.',
-    '다른 프로그램이 파일을 고치면 감지해서 다시 불러옵니다. 양쪽이 모두 바뀌었으면 어느 쪽을 남길지 묻습니다.': 'Se outro programa alterar o arquivo, a mudança é detectada e o arquivo é recarregado. Se ambos mudaram, você escolhe qual manter.',
-    'HTML 파일 하나로 노트 쓰기': 'Escrever notas em um único arquivo HTML',
+    '실시간 파일 저장': 'Salvamento no cofre',
+    '편집 모드에 처음 들어갈 때 한 번, 이 HTML 파일을 골라 쓰기 권한을 줍니다.': 'Na primeira vez, escolha uma pasta e dê um nome ao cofre; o navegador pede permissão de escrita uma vez.',
+    '입력할 때마다 잠시 뒤 파일의 <b>문서 블록만</b> 다시 씁니다. 앱 코드는 바이트 그대로 둡니다.': 'Depois de cada edição, <b>só as páginas alteradas</b> são regravadas (<code>pages/*.json</code>, <code>markdown/*.md</code> e <code>assets/</code>).',
+    '다른 프로그램이 파일을 고치면 감지해서 다시 불러옵니다. 양쪽이 모두 바뀌었으면 어느 쪽을 남길지 묻습니다.': 'Se outro programa alterar o cofre, o app recarrega as mudanças quando você volta para a janela (desde que não haja alterações pendentes).',
+    'HTML 파일 하나로 노트 쓰기': 'Escrever notas em um cofre',
     '하위 페이지 만들어 보기': 'Experimente criar uma subpágina',
-    'Firefox · Safari에서는?': 'E no Firefox · Safari?',
-    '파일에 직접 쓰는 API(File System Access)가 없어서 <code>Ctrl+S</code> 로 새 파일을 내려받습니다. 저장 전 변경은 이 브라우저에 임시로 보관됩니다.': 'Eles não têm a API para escrever diretamente em arquivos (File System Access), então <code>Ctrl+S</code> baixa um novo arquivo. As alterações não salvas ficam temporariamente neste navegador.',
+    'Firefox · Safari에서는?': 'E em outros navegadores?',
+    '파일에 직접 쓰는 API(File System Access)가 없어서 <code>Ctrl+S</code> 로 새 파일을 내려받습니다. 저장 전 변경은 이 브라우저에 임시로 보관됩니다.': 'Os cofres usam a API de acesso a pastas (File System Access), disponível no Chrome e no Edge. Firefox e Safari ainda não a oferecem.',
     '더 알아보기': 'Saiba mais',
     '아래 페이지에 기능별 안내와 예시가 있습니다. 편집 모드에서 직접 고쳐 보세요. 잘못 지워도 휴지통과 버전 기록에서 되살릴 수 있습니다.': 'As páginas abaixo têm guias e exemplos por funcionalidade. Edite-as no modo de edição — se apagar algo por engano, você pode recuperar da lixeira ou do histórico de versões.',
     '이 문서는 데모입니다. <a href="#p/p-dm-proj" data-page="p-dm-proj">데모: 웹사이트 리뉴얼</a>에는 데이터베이스의 모든 속성 유형과 보기가, <a href="#p/p-help-page" data-page="p-help-page">페이지 기능</a> 아래에는 커버 · 글꼴 · 잠금 · 댓글 · 버전 기록 예시가 들어 있습니다. 사이드바의 <b>템플릿</b>과 <b>휴지통</b>에도 예시가 하나씩 있어요.': 'Este documento é uma demonstração. <a href="#p/p-dm-proj" data-page="p-dm-proj">Demo: Redesign do site</a> tem todos os tipos de propriedade e visualizações de banco de dados, e <a href="#p/p-help-page" data-page="p-help-page">Recursos da página</a> tem exemplos de capas · fontes · bloqueio · comentários · histórico de versões. <b>Modelos</b> e <b>Lixeira</b> na barra lateral também têm um exemplo cada.',
@@ -320,7 +320,7 @@ DEMO_I18N.pt = {
     '가져오기 · 내보내기': 'Importar · exportar',
     '<b>가져오기</b>(사이드바 아래, ⋯ 메뉴): Markdown, 노션에서 내보낸 zip, HTML, CSV, offidia 문서(JSON)를 페이지로 들여옵니다. 파일을 창에 끌어다 놓아도 됩니다.': '<b>Importar</b> (parte inferior da barra lateral, menu ⋯): importe Markdown, zip exportado do Notion, HTML, CSV ou documento offidia (JSON) como páginas. Você também pode soltar arquivos na janela.',
     '<b>⋯ → 내보내기</b>: 이 페이지 · 하위 페이지 포함 · 전체를 Markdown(데이터베이스는 CSV) · HTML · PDF로 내보냅니다. 여러 파일은 zip 하나로 받습니다.': '<b>⋯ → Exportar</b>: exporte esta página · com subpáginas · tudo como Markdown (bancos de dados como CSV) · HTML · PDF. Vários arquivos chegam como um único zip.',
-    '<b>이 페이지를 Markdown으로 복사</b>, <b>사본 다운로드</b>(지금 내용이 담긴 새 HTML 파일)도 ⋯ 메뉴에 있습니다.': '<b>Copiar página como Markdown</b> e <b>Baixar uma cópia</b> (um novo arquivo HTML com o conteúdo atual) também estão no menu ⋯.',
+    '<b>이 페이지를 Markdown으로 복사</b>, <b>사본 다운로드</b>(지금 내용이 담긴 새 HTML 파일)도 ⋯ 메뉴에 있습니다.': 'A opção <b>Copiar página como Markdown</b> também está no menu ⋯.',
     '테마와 인쇄': 'Tema e impressão',
     '<code>Ctrl+Shift+L</code> 로 라이트 · 다크를 바꿉니다. <b>⋯ → 테마</b> 에서 시스템 설정을 따르게 할 수 있습니다. 인쇄와 PDF는 언제나 밝은 바탕으로 나옵니다.': '<code>Ctrl+Shift+L</code> alterna entre claro · escuro. Em <b>⋯ → Tema</b> você pode fazer seguir a configuração do sistema. Impressão e PDF sempre saem com fundo claro.',
 

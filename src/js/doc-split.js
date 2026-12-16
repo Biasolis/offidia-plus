@@ -222,7 +222,7 @@ function splitPick(M, o) {
 
 // ---- 저장 ----
 /** 지금 문서의 파일 이름(나눈 문서에서 돌아오는 링크). 모르면 '' */
-function splitHere() { return F.handle && !F.handle.cloud ? F.handle.name : !S.detached && /\.html?$/i.test(FILE_NAME) ? FILE_NAME : '' }
+function splitHere() { return '' } // com cofres não há arquivo HTML do documento
 const splitHref = (file, id) => encodeURIComponent(file) + '#p/' + id
 const splitFileOf = (href) => { try { return decodeURIComponent(href.split('#')[0]) } catch { return href } }
 /** 자리 표시 페이지(같은 id). kind 'up': 새 문서에서 부모가 다른 문서에 있는 페이지의 부모(데이터베이스면 속성 · 보기를 둬 행이 보이게),

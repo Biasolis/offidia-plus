@@ -134,31 +134,13 @@ function openDocumentMenu(anchor) {
     S.mode === 'edit' && peopleOf().length && { label: tt('구성원…'), icon: 'users', hint: tt('이름 고치기'), action: () => void openPeopleDialog() },
     { section: tt('설정') },
     ...moreMenuExtra(anchor),
-    { label: tt('개인정보처리방침'), icon: 'lock', action: () => window.open('https://cr545l.github.io/offidia/privacy.html', '_blank', 'noopener') },
+    { label: tt('개인정보처리방침'), icon: 'lock', action: () => window.open('https://biasolis.github.io/offidia-plus/privacy.html', '_blank', 'noopener') },
     mermaidCdnItem(),
+    ...vaultMenuItems(null),
     { section: tt('문서 작업') },
-    { label: tt('새 문서…'), icon: 'square-pen', hint: tt('빈 문서 · 독립된 파일'), action: startNewDocument },
-    hasDirectoryPicker && { label: 'Abrir pasta de trabalho…', icon: 'folder', hint: 'Salvar páginas como .md', action: openFolderWorkspace },
-    WS.dir && { label: 'Desconectar pasta "' + (WS.dir.name || '') + '"', icon: 'folder', hint: 'Voltar ao arquivo HTML único', action: () => { wsDisconnect(); renderStatus(); toast('Pasta de trabalho desconectada') } },
-    { label: tt('사본 다운로드'), icon: 'save', hint: tt('지금 내용이 담긴 새 HTML 파일'), action: downloadCopy },
-    S.mode === 'edit' && { label: tt('문서 나누기…'), icon: 'copy', hint: tt('페이지 일부를 새 HTML 파일로 옮기기'), action: () => void splitFlow() },
     { label: tt('내보내기…'), icon: 'upload', hint: 'Markdown · HTML · PDF', action: openExportDialog },
     { label: tt('가져오기…'), icon: 'download', hint: tt('Markdown · 노션(zip · API) · Word · Evernote · offidia 문서'), action: openImportDialog },
     ...moreMenuDocX(),
-    ((!F.handle && cloudLink()) || (S.mode === 'view' && F.handle?.cloud)) && { label: cloudLocalEditLabel(), icon: 'cloud-off', action: cloudEditLocally },
-    // 잇기만 여기에. 파일을 쓸 수 있는 브라우저나 WebDAV 서버가 내준 페이지는 연결 안내(파일 선택 · 서버 · 클라우드…), 아니면 바로 클라우드.
-    // 이은 뒤의 메뉴(끊기 · 열 때 바로 연결)는 오른쪽 위 상태 표시를 눌러 연다(sync-file.js의 openConnMenu).
-    (!F.handle || window.offidiaMobile) && { label: tt('클라우드 / 파일 / WebDAV에 연결…'), icon: 'cloud', hint: tt('실시간 저장'), action: () => {
-      const connections = window.offidiaMobile?.connectionMenu() ?? [
-        { label: tt('클라우드 / 파일에 연결…'), icon: 'cloud', action: async () => {
-          if (await (hasFsa || davMaybe() ? connectFlow() : cloudConnectFlow(cloudLink()))) setMode('edit')
-        } },
-        { label: tt('WebDAV 주소로 연결'), icon: 'cloud', action: async () => {
-          if (await davConnectAddress()) setMode('edit')
-        } },
-      ]
-      openMenu(rect, connections.filter(Boolean), { keyboard: true, cls: 'doc-menu' })
-    } },
   ]
   if (window.offidiaMobile) items.push(...window.offidiaMobile.documentMenu())
   const opened = openMenu(rect, items.filter(Boolean), { keyboard: true, cls: 'doc-menu', minWidth: ui.sidebar.offsetWidth - 16,

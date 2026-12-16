@@ -8,8 +8,6 @@ window.offidia = Object.freeze({
   version: APP_VERSION,
   doc: () => JSON.parse(JSON.stringify(S.doc)),
   docText: () => docText(S.doc),
-  // 저장하면 쓰일 HTML 전체를 글 하나로. 큰 문서(자산 블록)도 같은 모양이지만, 글 하나의 상한(약 5억 3천만 자)을 넘으면 RangeError
-  serialize: () => docOutText(docOut(F.shell || pristineShell(), S.doc)),
   /** 문서 전체를 바꾼다(실행 취소 가능). docId가 없으면 지금 것을 유지한다. 실패하면 false. */
   loadDoc(json) {
     let raw = json
@@ -24,8 +22,6 @@ window.offidia = Object.freeze({
     touched(); renderAll()
     return true
   },
-  /** 이미 쓰기 권한이 있는 파일 핸들에 연결한다(묻지 않음). */
-  attachHandle: (handle) => adopt(handle, false),
   flush: () => flush(),
   /** 내보낼 파일 목록 [{name, data}] — o: { format: 'md'|'html', scope: 'page'|'subtree'|'all', images, csv } (내려받지 않는다) */
   exportFiles: (o) => exportBuild(exportOpts(o)),
@@ -41,8 +37,8 @@ window.offidia = Object.freeze({
   zip: (files) => zipBuild(files),
   ...xApi(), // isTrashed · livePages · trash · templates · history
   setMode: (m) => (m === 'edit' ? enterEdit() : exitEdit()),
-  status: () => ({ mode: S.mode, connected: !!F.handle, file: F.handle ? F.handle.name : null, cloud: F.handle && F.handle.cloud ? F.handle.cloud : null, dav: !!(F.handle && F.handle.dav), dirty: dirty(),
-    conflict: F.conflict ? F.conflict.kind : null, error: F.error ? String(F.error) : null, rev: S.rev, savedRev: S.savedRev, detached: S.detached }),
+  status: () => ({ mode: S.mode, vault: V.dir ? { id: V.id, name: V.name, folder: V.dir.name } : null, dirty: dirty(), error: V.error ? String(V.error) : null, rev: S.rev, savedRev: S.savedRev }),
+  vaults: () => vaultRecords().then((r) => r.map((x) => ({ id: x.id, name: x.name, folder: x.handle && x.handle.name, openedAt: x.openedAt }))),
 })
 
 boot()

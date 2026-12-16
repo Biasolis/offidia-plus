@@ -80,27 +80,6 @@ withDoc('demo-edited.html', DOC.replace('단순한 것이 오래 간다.', '단�
       await T.ctx.close()
     }
     {
-      const T = await open('demo.html', 'zh-CN')
-      eq('zh: 데모를 중국어(간체)로 옮긴다', await T.ev('[S.doc.title, S.doc.pages[0].title, document.title, dirty()]'), ['offidia 演示', '快速上手', '快速上手 — offidia 演示', false])
-      const left = await T.ev('(docText(S.doc).match(/.{0,30}[가-힣]+.{0,30}/g) || []).slice(0, 8)')
-      ok(!left.length, 'zh: 옮긴 문서 전체에 한글이 없다', left)
-      const fxZh = JSON.parse(await T.ev(FX))
-      eq('zh: 수식(prop 이름을 옮긴 식)의 숫자는 한국어와 같다', fxZh.map((col) => col.map((v) => (v != null && /^[\d.]+$/.test(v) ? v : typeof v))), fxKo.map((col) => col.map((v) => (v != null && /^[\d.]+$/.test(v) ? v : typeof v))))
-      ok(fxZh.flat().some((v) => /已过半|已验收/.test(v)), 'zh: 수식의 글도 옮긴다', fxZh)
-      const asset = await T.ev(`[decodeURIComponent(escape(atob(S.doc.assets['img-hero'].split(',')[1]))), decodeURIComponent(escape(atob(S.doc.assets['avatar-1'].split(',')[1]))).includes('>晓<'), decodeURIComponent(escape(atob(S.doc.assets['file-csv'].split(',')[1])))]`)
-      ok(asset[0].includes('装在一个文件里的笔记') && asset[1] && asset[2].includes('林晓天') && !HANGUL.test(asset.join('')), 'zh: 글자가 든 그림 · CSV도 중국어판으로 바꾼다', asset[0].slice(-120))
-      const bad = []
-      for (const id of ['p-start', 'p-demo', 'p-dm-proj', 'p-dm-tasks', 'p-help-page', 'p-help-db', 'p-help-keys']) {
-        await T.page.evaluate((id) => { location.hash = '#p/' + id }, id)
-        await T.page.waitForTimeout(250)
-        const lines = (await T.page.evaluate(() => document.body.innerText)).split('\n').filter((l) => HANGUL.test(l))
-        if (lines.length) bad.push([id, lines.slice(0, 3)])
-      }
-      ok(!bad.length, 'zh: 데모 페이지 화면에 한글이 없다', bad)
-      ok(!T.errs.length, 'zh: no console errors', T.errs)
-      await T.ctx.close()
-    }
-    {
       const T = await open('demo.html', 'pt-BR')
       eq('pt: 데모를 포르투갈어(브라질)로 옮긴다', await T.ev('[S.doc.title, S.doc.pages[0].title, document.title, dirty()]'), ['demonstração offidia', 'Primeiros passos', 'Primeiros passos — demonstração offidia', false])
       const left = await T.ev('(docText(S.doc).match(/.{0,30}[가-힣]+.{0,30}/g) || []).slice(0, 8)')

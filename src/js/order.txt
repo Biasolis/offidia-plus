@@ -110,15 +110,8 @@ block-columns.js
 block-toc-breadcrumb.js
 tex-mathml.js
 block-equation.js
-sync-file.js
-workspace-folder.js
-sync-connect.js
-sync-dav.js
+vault.js
 app-mode-save.js
-cloud-core.js
-cloud-dropbox.js
-cloud-gdrive.js
-cloud-ui.js
 app-update.js
 ui-dialog.js
 search.js

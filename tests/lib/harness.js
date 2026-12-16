@@ -127,7 +127,11 @@ const chromium = {
   },
 }
 // 편집 모드로 들어갈 때 파일 선택 창이 뜨지 않게(내려받기 저장 방식으로 떨어지게) 한다
-const noPicker = () => { delete window.showOpenFilePicker; try { delete Window.prototype.showOpenFilePicker } catch {} }
+// Os testes que não tratam de cofres também escondem a tela de boas-vindas (ela cobre a interface e bloquearia os cliques)
+const noPicker = () => {
+  delete window.showOpenFilePicker; try { delete Window.prototype.showOpenFilePicker } catch {}
+  document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.vault-welcome{display:none!important}'; document.head.append(s) })
+}
 // 콘솔 오류·페이지 오류를 모은다. ignore 에 걸리는 글은 뺀다(오프라인이라 실패하는 외부 자원 등).
 function watchErrors(page, { ignore = /ERR_NAME_NOT_RESOLVED|ERR_INTERNET_DISCONNECTED|ERR_FILE_NOT_FOUND/ } = {}) {
   const errs = []

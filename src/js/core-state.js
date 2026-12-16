@@ -6,8 +6,6 @@ const S = {
   rev: 0, savedRev: 0, // rev는 변경마다 증가, savedRev는 디스크(또는 다운로드)에 반영된 rev
   undo: [], redo: [], run: null, runTimer: 0,
   expanded: new Set(),
-  carried: null, // 묻지 않고 이어 와서 이 HTML 파일에 없던 문서: { from, cloud } — 위쪽 [버리기]로 이 파일의 문서로 돌아간다(discardCarried)
-  detached: false, // 문서 메뉴 "새 문서"로 시작한, 이 HTML 파일과 따로인 새 문서: 저장은 새 파일이나 클라우드에 한다(startNewDocument)
 }
 const dirty = () => S.rev !== S.savedRev
 const pageById = (id) => S.doc.pages.find((p) => p.id === id)

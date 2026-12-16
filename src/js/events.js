@@ -68,7 +68,7 @@ function bindEvents() {
   })
   window.addEventListener('beforeunload', (e) => {
     if (!dirty() || S.reloading) return // S.reloading: 언어 바꾸기가 변경을 남긴 뒤 다시 여는 중
-    if (F.handle) flush()
+    if (V.dir) flush()
     e.preventDefault()
     e.returnValue = ''
   })

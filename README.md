@@ -5,28 +5,17 @@
   <img src="docs/media/logo.svg" alt="offidia logo: um livro com a letra A em sua capa" width="260">
 </picture>
 
-**Um aplicativo completo de anotações em um único arquivo HTML.**<br>
-Suas notas, o visualizador e o editor viajam juntos. Abra o arquivo no navegador e comece a escrever:
+**Um aplicativo completo de anotações que guarda tudo em cofres: pastas no seu computador.**<br>
+O `offidia.html` é só o aplicativo. Suas notas ficam em arquivos `.json` e `.md` dentro de cofres que você escolhe, e você pode ter vários.
 
-sem servidor, sem instalação, sem conta, sem assinatura.
-
-[![Último lançamento](https://img.shields.io/github/v/release/Biasolis/offidia-plus?label=lançamento&color=2383e2)](https://github.com/Biasolis/offidia-plus/releases/latest)
-![Um arquivo](https://img.shields.io/badge/app-um%20arquivo%20HTML-555)
-![Dependências de runtime: 0](https://img.shields.io/badge/dependências%20de%20runtime-0-2ea44f)
-[![Buy Me a Coffee](https://img.shields.io/badge/apoiar-Buy%20Me%20a%20Coffee-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/biasolileonardo)
-
-</div>
-
-> [!NOTE]
-> Esta é uma versão em **português (pt-BR)** do Offidia, baseada no projeto original [cr545l/offidia](https://github.com/cr545l/offidia).
-> A interface está totalmente em português. Para alternar idioma, clique no nome do caderno na parte inferior da barra lateral e escolha **Idioma**.
+Sem servidor, sem instalação, sem conta, sem assinatura.
 
 ## Por que o Offidia Plus
 
-- **Um arquivo é o aplicativo inteiro.** `offidia.html` contém o editor e o seu documento. Copie, envie por e-mail, guarde em um pendrive ou no git. Quem abrir terá tanto as notas quanto o aplicativo para editá-las.
-- **Salva em si mesmo.** No Chrome ou Edge, pressione **✏️ Editar** e escolha o mesmo arquivo uma vez. A partir daí, cada alteração é gravada de volta no arquivo enquanto você digita. Apenas o bloco do documento é reescrito; o código do aplicativo permanece exatamente igual byte a byte.
-- **Pasta de trabalho (multi-arquivo).** Use **Abrir pasta de trabalho…** no menu do documento para salvar cada página como um arquivo `.md` individual em uma pasta, com um `workspace.json` e uma pasta `assets/`. Ideal para repositórios git, Obsidian ou qualquer ferramenta que leia Markdown.
-- **O documento é JSON puro.** Ele fica em um bloco `<script type="application/offidia+json">`, então um editor de texto, um script ou um agente de IA podem lê-lo e alterá-lo.
+- **Cofres, como no Obsidian, mas vários.** Na primeira abertura o app pede para criar (ou abrir) um **cofre**: uma pasta onde ficam todas as suas notas. Você pode registrar quantos cofres quiser e trocar entre eles pelo menu do documento.
+- **Arquivos abertos, sem formato fechado.** Cada página é um `pages/<id>.json` (fonte da verdade, sem perdas), com uma cópia legível em `markdown/*.md` e anexos em `assets/`. Funciona com git, sincronizadores de pasta e qualquer editor.
+- **O aplicativo não guarda dados.** O `offidia.html` contém apenas o editor; atualizar o app é baixar o novo arquivo, sem tocar nos cofres.
+- **Dados em JSON puro.** Páginas e metadados são JSON legível, então um editor de texto, um script ou um agente de IA podem lê-los e alterá-los.
 - **Funciona offline.** Escrita, busca, bancos de dados, diagramas Mermaid e matemática TeX rodam com código embutido. Apenas coisas que apontam para a web, como incorporações ou links de imagem, precisam de conexão.
 
 ## Diferenças desta versão (offidia-plus)
@@ -34,7 +23,9 @@ sem servidor, sem instalação, sem conta, sem assinatura.
 | Recurso | Original | offidia-plus |
 |---|---|---|
 | Idiomas da interface | Coreano, Inglês, Chinês | **Português (pt-BR)**, Inglês |
-| Salvar como pasta multi-arquivo | ❌ | ✅ `.md` por página + `workspace.json` |
+| Armazenamento | Dentro do próprio HTML | **Cofres** (pastas): `.json` por página + espelho `.md`, vários cofres |
+| Atualizações | Repositório do autor original | Seu repositório (`Biasolis/offidia-plus`) |
+| Nuvem / WebDAV | Dropbox, Drive, WebDAV | Removido: tudo local e sob seu controle |
 | Idioma padrão | Coreano | Inglês / Português |
 
 ## Tour de funcionalidades
@@ -96,65 +87,50 @@ O chat usa sua própria chave de API OpenAI ou OpenRouter (menu do documento ›
 - **Lixeira** para páginas excluídas e suas sub-páginas, limpas após 30 dias por padrão.
 - **Modelos**: notas de reunião, lista de tarefas, diário, plano de projeto, lista de leitura e plano semanal, além das suas próprias páginas salvas como modelos.
 - **Menções**: vincule páginas com `[[` ou `@`, insira datas com `@hoje` ou `@amanhã` e defina lembretes que aparecem na **Caixa de entrada** da barra lateral, adicione emoji com `:nome:`.
-- **Salvamento na nuvem**: escolha **Conectar à nuvem / arquivo / WebDAV…** no menu do documento para salvar no Dropbox ou Google Drive enquanto digita, direto do navegador.
-- **Salvamento em servidor WebDAV**: coloque `offidia.html` em um servidor WebDAV e abra a partir de lá. Cada edição é gravada de volta no mesmo endereço com `PUT`.
 - **Desfazer e refazer**, incluindo importações e restaurações de versão.
 
-## Pasta de trabalho (multi-arquivo .md)
+## Cofres
 
-Esta versão adiciona suporte a **pasta de trabalho**: em vez de salvar tudo em um único arquivo HTML, cada página é salva como um arquivo `.md` individual.
+Um **cofre** é uma pasta do seu computador. O app só grava dentro dela.
 
 ### Como usar
 
-1. Abra o menu do documento (clique no nome do caderno na barra lateral).
-2. Clique em **Abrir pasta de trabalho…**.
-3. Escolha ou crie uma pasta vazia.
-4. A partir daí, cada alteração é salva automaticamente na pasta.
+1. Abra o `offidia.html` no **Chrome** ou **Edge** (a API de acesso a pastas não existe no Firefox e no Safari).
+2. Na tela inicial, clique em **Criar novo cofre**, escolha uma pasta, dê um nome e (opcionalmente) inclua a demonstração. Ou use **Abrir pasta como cofre** para uma pasta que já seja um cofre.
+3. Escreva. Cada alteração é salva sozinha (Ctrl+S força o salvamento).
+4. Para ter outro cofre ou trocar, abra o menu do documento (nome do caderno na barra lateral) → seção **Cofre**: **Novo cofre…**, **Abrir pasta como cofre…**, ou escolha um cofre registrado. O app reabre o último cofre ao iniciar.
 
-### Estrutura da pasta
+O navegador guarda apenas uma lista dos cofres (nome e permissão da pasta). O conteúdo está só na pasta; remover um cofre da lista **não apaga arquivos**.
+
+### Estrutura de um cofre
 
 ```
-minha-pasta/
-  workspace.json        # índice com metadados e configurações
-  assets/               # imagens e arquivos incorporados
-  abc12345-pagina-1.md  # cada página como arquivo Markdown
-  def67890-outra-pag.md
-  ...
+meu-cofre/
+  .offidia/
+    vault.json          # identidade do cofre, título, página inicial, ordem das páginas
+    trash.json          # lixeira, modelos e histórico de versões (quando existem)
+    templates.json
+    history.json
+  pages/
+    <id>.json           # uma página completa (blocos, bancos de dados…): fonte da verdade
+  markdown/
+    <titulo>-<id>.md    # cópia legível de cada página (só gravação: o app não lê de volta)
+  assets/
+    index.json          # chave → arquivo e tipo
+    <chave>.png|svg|…   # imagens e anexos
 ```
 
-Cada arquivo `.md` tem um cabeçalho YAML com id, título, ícone, pai e propriedades:
+### Observações
 
-```markdown
----
-id: abc12345
-title: Minha Página
-icon: 📝
-parent: home
----
-
-# Minha Página
-
-Conteúdo da página aqui...
-```
-
-### Compatibilidade
-
-- Os arquivos `.md` gerados são compatíveis com Obsidian, VS Code e qualquer editor de Markdown.
-- Use em repositórios git para controle de versão por página.
-- Reabra a pasta a qualquer momento com **Abrir pasta de trabalho…** para continuar editando.
+- Edite fora do app? Ao voltar para a janela, o app recarrega as mudanças se não houver alterações pendentes. Edite os `.json`; os `.md` são apenas um espelho.
+- Os `.md` funcionam bem no Obsidian e no VS Code. Use git na pasta do cofre para versionar.
+- Atualizações do app: **⋯ → Verificar atualização** consulta os releases do GitHub e baixa o novo `offidia.html`.
 
 ## Primeiros passos
 
-1. Baixe `offidia.html` da [última versão](https://github.com/Biasolis/offidia-plus/releases/latest), ou compile você mesmo: clone este repositório e execute `node tools/build.mjs` (apenas Node.js, sem pacotes).
+1. Baixe `offidia.html` da [última versão](https://github.com/Biasolis/offidia-plus/releases/latest), ou compile você mesmo: clone este repositório e execute `node tools/build.mjs` (apenas Node.js).
 2. Abra no **Chrome** ou **Edge**.
-3. Clique em **✏️ Editar** no canto superior direito e escolha o mesmo arquivo `offidia.html` para permitir a escrita nele. Suas alterações agora são salvas no arquivo enquanto você digita. Na próxima vez que abri-lo, o navegador só pede para confirmar a permissão.
-
-Firefox e Safari não têm a API File System Access, então não podem gravar de volta no arquivo. Edite normalmente e pressione **Ctrl+S** para baixar uma cópia atualizada.
-
-Para manter cadernos separados, copie o arquivo. Cada cópia carrega seu próprio documento.
-
-> [!TIP]
-> **Mantendo seu caderno no Google Drive?** O Drive não visualiza arquivos HTML. Instale o [Drive HTML Viewer](https://chromewebstore.google.com/detail/drive-html-viewer/ekibjoidfdomfnaifepmdnjloapjmknl) para Chrome e `offidia.html` abre renderizado diretamente no Drive.
+3. Crie seu primeiro cofre na tela inicial (veja a seção Cofres).
 
 ## Atalhos de teclado
 
@@ -183,17 +159,12 @@ Pressione **Ctrl+Shift+/** no aplicativo para a lista completa. No Mac, use ⌘ 
 
 ## Para scripts e agentes de IA
 
-### O bloco do documento
+### Formato dos arquivos
 
-```html
-<script type="application/offidia+json" id="offidia-doc">
-{"format":"offidia/notes","version":1,"docId":"…","title":"…","home":"p-home","pages":[…],"assets":{…}}
-</script>
-```
-
-- Todo `<` dentro do JSON é escrito como `<`, para o bloco nunca se fechar antes da hora.
-- Uma página é `{ "id", "title", "icon", "parent", "blocks": [...] }`. Um banco de dados é uma página com um campo `db` (`{ "props", "views" }`); suas páginas filhas são as linhas, com seus valores em `props`.
-- Blocos parecem com `{ "type": "p", "html": "…" }`, `{ "type": "code", "text": "…", "lang": "js" }` ou `{ "type": "equation", "tex": "…" }`. Aninhamento usa `indent`.
+- `.offidia/vault.json`: `{"format":"offidia-vault","version":1,"id","name","createdAt","order":[ids das páginas],"doc":{"docId","title","home","icon","modified",…}}`.
+- `pages/<id>.json`: uma página `{ "id", "title", "icon", "parent", "blocks": [...] }`. Um banco de dados é uma página com o campo `db` (`{ "props", "views" }`); suas linhas são outras páginas com `parent` igual ao id do banco.
+- Blocos parecem com `{ "type": "p", "html": "…" }`, `{ "type": "code", "text": "…", "lang": "js" }` ou `{ "type": "equation", "tex": "…" }`.
+- `assets/index.json` mapeia a chave usada nos blocos para o arquivo em `assets/`.
 
 ### `window.offidia`
 
@@ -202,7 +173,8 @@ offidia.version            // '1.4.0': major.minor.revision
 offidia.doc()              // uma cópia profunda do documento
 offidia.loadDoc(json)      // substitui o documento inteiro (pode ser desfeito)
 offidia.setMode('edit')    // ou 'view'
-offidia.status()           // { mode, connected, file, dirty, conflict, error, … }
+offidia.status()           // { mode, vault: { id, name, folder } | null, dirty, error, rev, savedRev }
+offidia.vaults()           // Promise: cofres registrados [{ id, name, folder, openedAt }]
 offidia.flush()            // grava alterações pendentes no arquivo agora
 offidia.exportFiles({ format: 'md', scope: 'all' })   // [{ name, data }] sem baixar
 offidia.importFiles(files) // importa objetos File, como o diálogo de Importar
@@ -250,4 +222,4 @@ Se o offidia-plus foi útil para você, considere um café:
 ## Créditos
 
 - Projeto original: [cr545l/offidia](https://github.com/cr545l/offidia) — toda a base, arquitetura e funcionalidades
-- Esta versão (offidia-plus): tradução para pt-BR, suporte a pasta de trabalho multi-arquivo `.md`, remoção do coreano e chinês
+- Esta versão (offidia-plus): tradução para pt-BR, cofres múltiplos (pastas com `.json` e `.md`), atualização pelo seu próprio repositório, remoção de nuvem/WebDAV e do chinês

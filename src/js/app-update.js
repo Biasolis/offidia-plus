@@ -1,21 +1,11 @@
 // ===================================================================
-// 앱 업데이트: GitHub 릴리즈에 새 버전이 있으면 상단 배지로 알리고, 눌러서 이 파일의 앱을 바꾼다
+// Atualização do app: avisa quando há uma versão nova no GitHub e baixa o novo offidia.html
 // ===================================================================
-// 서버도 로그인도 쓰지 않는다. 세 단계다.
-// · 확인: api.github.com 의 releases/latest(CORS 열림, 로그인 없이 IP마다 시간당 60번). 초안과 사전 릴리즈는 오지 않는다.
-//   자동 확인은 부팅 몇 초 뒤, 12시간에 한 번. 결과는 localStorage(offidia:update)에 두어 오프라인이어도 알던 새 버전은 배지로 보인다.
-//   file:// 로 연 HTML들은 저장소를 함께 쓰므로(Chrome) 확인도 함께 한 번이고, 비교는 파일마다 자기 APP_VERSION 과 한다.
-//   업데이트 대화상자에서 자동 확인을 끌 수 있다(offidia:update-auto). 자동화 브라우저(navigator.webdriver: 테스트 · 에이전트)는
-//   켜 두지 않은 한 자동 확인을 하지 않는다. 손으로 하는 확인(⋯ 메뉴 › 업데이트 확인)은 언제나 된다.
-// · 받기: 릴리즈 첨부 파일(release-assets.githubusercontent.com)은 CORS 헤더가 없어 페이지에서 읽을 수 없다.
-//   그래서 Publish(tools/release.mjs)는 빌드한 offidia.html 을 넣은 릴리즈 커밋에 태그를 달고, 앱은 그 태그의 파일을
-//   raw.githubusercontent.com(CORS 열림)에서 받는다. 받은 글이 offidia 앱인지, APP_VERSION 이 릴리즈 버전과 같은지 확인한다.
-// · 바꾸기: 받은 새 앱(시작 문서가 든 배포본)의 문서 블록과 <title>만 지금 문서로 바꿔(docOut — 큰 문서는 자산 블록도) 파일 전체를 쓴다.
-//   - 로컬 파일에 연결돼 있으면 그 파일에 쓴다. 그 파일이 이 페이지면 다시 열어 새 앱으로 띄운다.
-//   - 연결이 없고 이 페이지가 file:// 이며 파일에 쓸 수 있는 브라우저면 먼저 연결한다(기억한 핸들 → 파일 선택).
-//   - 그 밖(Firefox · Safari, 클라우드에 연결, 웹 주소로 연 페이지)은 새 파일을 내려받고, 지금 파일 대신 쓰라고 안내한다.
-//   - 받지 못하면 릴리즈 페이지에서 내려받은 offidia.html 을 골라(받은 파일로…) 같은 방법으로 바꾼다.
-const UPDATE_REPO = 'cr545l/offidia' // GitHub 저장소(소유자/이름). Publish 도 이 줄을 읽어 릴리즈할 곳을 정한다
+// O offidia.html contém só o aplicativo; os dados ficam nos cofres (vault.js). Por isso atualizar é simples: baixar o
+// novo offidia.html e usá-lo no lugar do antigo — nenhum cofre é tocado.
+// · Verificação: api.github.com releases/latest (sem login), no máximo a cada 12 h; o resultado fica em localStorage.
+// · Download: o arquivo da tag do release em raw.githubusercontent.com (tools/release.mjs publica esse arquivo na tag).
+const UPDATE_REPO = 'Biasolis/offidia-plus' // GitHub 저장소(소유자/이름). Publish 도 이 줄을 읽어 릴리즈할 곳을 정한다
 const UPDATE_KEY = 'offidia:update' // 마지막 확인 { at, tag, version, name, notes, url, published } · 릴리즈가 없으면 { at, none: true }
 const UPDATE_AUTO_KEY = 'offidia:update-auto' // true | false. 없으면 켜짐(자동화 브라우저는 꺼짐)
 const UPDATE_EVERY = 12 * 3600e3 // 자동 확인 간격
@@ -127,20 +117,7 @@ function updMenuItem() {
   return i ? { label: tt('새 버전으로 업데이트…'), icon: 'arrow-up', hint: APP_VERSION + ' → ' + i.version, action: () => openUpdateDialog() }
     : { label: tt('업데이트 확인'), icon: 'refresh-cw', hint: 'v' + APP_VERSION, action: updManualCheck }
 }
-/** 새 앱을 어디에 쓰는가: 'file' 연결된 로컬 파일 · 서버(WebDAV)의 이 파일 · 'connect' 이 파일에 먼저 연결 · 'download' 새 파일 내려받기 */
-function updMode() {
-  if (F.handle && !F.handle.cloud) return 'file'
-  if (!F.handle && hasFsa && location.protocol === 'file:' && !S.detached) return 'connect' // 새 문서는 이 파일의 문서가 아니다: 이 파일에 잇지 않고 내려받는다
-  return 'download'
-}
-function updModeNote(mode) {
-  return mode === 'file' ? tt('{name}의 앱 부분을 새 버전으로 바꿉니다. 문서 내용은 그대로 둡니다.', { name: F.handle.name })
-    : mode === 'connect' ? tt('이 파일에 쓰기 권한을 주면 앱 부분을 새 버전으로 바꿉니다. 문서 내용은 그대로 둡니다.')
-      : S.detached ? tt('지금 문서(새 문서)를 담은 새 버전 파일을 내려받습니다. 지금 열려 있는 파일은 바뀌지 않습니다.')
-        : tt('지금 문서를 담은 새 버전 파일을 내려받습니다. 지금 파일 대신 그 파일을 여세요.')
-}
-/** 릴리즈 노트(Markdown)를 읽기 좋게: 제목 줄은 굵게, 목록 줄은 점, **굵게** · `코드` · [글](주소)는 글만 남긴다. 모두 글자로 넣는다(HTML로 읽지 않는다) */
-function updNotesEl(md) {
+const updNotesEl = (md) => {
   const plain = (s) => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1')
   return h('div', { class: 'upd-notes' }, str(md).replace(/\r\n?/g, '\n').trim().split('\n').map((line) => {
     let m
@@ -150,170 +127,57 @@ function updNotesEl(md) {
   }))
 }
 const updDate = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleDateString(UI_LOCALE) : '' }
-/** 업데이트 대화상자. 새 버전이 있으면 릴리즈 노트와 [업데이트], 없으면 지금 버전과 확인 결과. err: 방금 확인이 실패한 까닭 */
+/** Diálogo de atualização: com versão nova mostra as notas e [Baixar]; sem, mostra a versão atual e o resultado da verificação. */
 async function openUpdateDialog(err = null) {
-  const i = updAvailable(), mode = updMode(), last = UPD.info
+  const i = updAvailable(), last = UPD.info
   const auto = h('input', { type: 'checkbox' })
   auto.checked = updAutoOn()
   auto.addEventListener('change', () => { lsSet(UPDATE_AUTO_KEY, auto.checked); updSchedule() })
   const parts = []
   if (i) {
     const date = updDate(i.published)
-    parts.push(h('p', null, tt('지금 버전 {current} → 새 버전 {version}', { current: APP_VERSION, version: i.version }) + (date ? ' · ' + date : '')))
+    parts.push(h('p', null, 'Versão atual ' + APP_VERSION + ' → nova versão ' + i.version + (date ? ' · ' + date : '')))
     if (i.notes.trim()) parts.push(updNotesEl(i.notes))
-    parts.push(h('p', { class: 'x-note' }, updModeNote(mode)))
+    parts.push(h('p', { class: 'x-note' }, 'Baixe o novo offidia.html e abra-o no lugar do atual. Seus cofres ficam em pastas separadas e não são alterados.'))
   } else {
-    parts.push(h('p', null, err ? tt('업데이트를 확인하지 못했습니다: {error}', { error: err.message })
-      : last && last.none ? tt('아직 올라온 릴리즈가 없습니다.') : tt('최신 버전을 쓰고 있습니다.')))
-    parts.push(h('p', null, tt('지금 버전 {current}', { current: APP_VERSION })
-      + (last && last.at ? ' · ' + tt('마지막 확인 {time}', { time: new Date(last.at).toLocaleString(UI_LOCALE) }) : '')))
+    parts.push(h('p', null, err ? 'Não foi possível verificar atualizações: ' + err.message
+      : last && last.none ? 'Ainda não há nenhuma versão publicada.' : 'Você está usando a versão mais recente.'))
+    parts.push(h('p', null, 'Versão atual ' + APP_VERSION + (last && last.at ? ' · última verificação ' + new Date(last.at).toLocaleString(UI_LOCALE) : '')))
   }
-  parts.push(h('p', { class: 'x-note' }, h('a', { href: i ? i.url : UPDATE_PAGE, target: '_blank', rel: 'noopener' }, tt('GitHub에서 릴리즈 보기'))))
-  parts.push(h('label', { class: 'x-row upd-auto' }, h('span', null, tt('시작할 때 새 버전 확인')), auto))
-  const v = await modal({ title: i ? tt('새 버전 {version}', { version: i.version }) : tt('업데이트'), body: h('div', { class: 'upd-body' }, parts),
-    actions: i
-      ? [{ label: tt('받은 파일로…'), value: 'file' }, { label: tt('닫기'), value: null }, { label: mode === 'download' ? tt('새 버전 내려받기') : tt('업데이트'), value: 'go', primary: true }]
-      : [{ label: tt('받은 파일로…'), value: 'file' }, { label: tt('다시 확인'), value: 'check' }, { label: tt('닫기'), value: null, primary: true }] })
-  // 아래는 모두 단추 클릭(사용자 제스처) 안에서 이어진다: 파일 고르기 창 · 쓰기 권한 요청이 막히지 않는다
-  if (v === 'go') return updFromRelease(i)
-  if (v === 'file') return updFromFile()
+  parts.push(h('p', { class: 'x-note' }, h('a', { href: i ? i.url : UPDATE_PAGE, target: '_blank', rel: 'noopener' }, 'Ver versões no GitHub')))
+  parts.push(h('label', { class: 'x-row upd-auto' }, h('span', null, 'Verificar novas versões ao iniciar'), auto))
+  const v = await modal({ title: i ? 'Nova versão ' + i.version : 'Atualização', body: h('div', { class: 'upd-body' }, parts),
+    actions: i ? [{ label: 'Fechar', value: null }, { label: 'Baixar nova versão', value: 'go', primary: true }]
+      : [{ label: 'Verificar de novo', value: 'check' }, { label: 'Fechar', value: null, primary: true }] })
+  if (v === 'go') return updDownload(i)
   if (v === 'check') return updManualCheck()
 }
-
-// ---- 받기 ----
-/** 받은 글이 offidia 앱인지 확인하고 그 앱 버전을 돌려준다. want가 있으면 그 버전이어야 한다 */
+/** Confere se o texto baixado é mesmo um offidia da versão esperada. */
 function updCheckHtml(html, want) {
-  if (!str(html).slice(0, 4000).includes('<meta name="generator" content="offidia">') || !locateDocBlock(html)) throw updError('InvalidFile', tt('offidia 파일이 아닙니다'))
+  if (!str(html).slice(0, 4000).includes('<meta name="generator" content="offidia">')) throw updError('InvalidFile', 'O arquivo baixado não é um offidia.')
   const m = /\nconst APP_VERSION = '([^'\n]+)'/.exec(html)
-  const v = m ? m[1] : ''
-  if (!verParse(v)) throw updError('InvalidFile', tt('이 파일의 앱 버전을 알 수 없습니다(업데이트 기능이 없던 옛 파일?)'))
-  if (want && v !== want) throw updError('InvalidFile', tt('받은 파일의 버전({got})이 릴리즈({want})와 다릅니다', { got: v, want }))
-  return v
+  if (!m || !verParse(m[1])) throw updError('InvalidFile', 'Não foi possível ler a versão do arquivo baixado.')
+  if (want && m[1] !== want) throw updError('InvalidFile', 'A versão do arquivo (' + m[1] + ') é diferente da versão publicada (' + want + ').')
+  return m[1]
 }
-async function updFetch(info) {
+async function updDownload(info) {
+  if (UPD.busy || !info) return
+  UPD.busy = true
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 90000)
   try {
+    toast('Baixando a versão ' + info.version + '…', 90000)
     let r
-    try { r = await fetch(updateRawUrl(info.tag), { cache: 'no-store', signal: ctl.signal }) } catch {
-      throw updError('NetworkError', ctl.signal.aborted ? tt('내려받기가 너무 오래 걸립니다') : tt('GitHub에 연결할 수 없습니다(오프라인?)'))
-    }
-    if (r.status === 404) throw updError('NotFoundError', tt('릴리즈 {tag}에 offidia.html이 없습니다. Publish 커맨드로 올린 릴리즈인지 확인하세요.', { tag: info.tag }))
-    if (!r.ok) throw updError('HttpError', tt('새 버전을 받지 못했습니다 ({status})', { status: r.status }))
+    try { r = await fetch(updateRawUrl(info.tag), { cache: 'no-store', signal: ctl.signal }) } catch { throw updError('NetworkError', 'Sem conexão com o GitHub.') }
+    if (!r.ok) throw updError('HttpError', r.status === 404 ? 'A versão ' + info.tag + ' não tem offidia.html publicado.' : 'Falha ao baixar (' + r.status + ').')
     const html = await r.text()
     updCheckHtml(html, info.version)
-    return html
-  } finally { clearTimeout(timer) }
-}
-/** 쓰기 대상(이 페이지 파일)에 잇는다. 클릭 안에서 불러야 한다. 이었으면 true */
-async function updConnect() {
-  const re = await rememberedHandle()
-  if (re && (await adopt(re, true, false, true))) return true // 이 페이지 자신의 파일일 때만(아니면 아래에서 고르게 한다)
-  if (IS_WINDOWS_PATH) await copyQuiet(FILE_PATH)
-  toast(IS_WINDOWS_PATH ? tt('선택 창에서 지금 열려 있는 이 파일을 고르세요. 파일 경로를 클립보드에 복사했습니다(Ctrl+V).')
-    : tt('선택 창에서 지금 열려 있는 이 파일을 고르세요.'), 6000)
-  return pickAndAdopt(null)
-}
-async function updFromRelease(info) {
-  if (UPD.busy || !info) return
-  if (updMode() === 'connect' && !(await updConnect())) return
-  UPD.busy = true
-  let html
-  try {
-    toast(tt('새 버전 {version} 받는 중…', { version: info.version }), 90000)
-    html = await updFetch(info)
-  } catch (err) { UPD.busy = false; hideToast(); return updFailed(err) }
-  return updInstall(html, info.version)
-}
-/** 릴리즈 페이지에서 내려받아 둔 offidia.html 을 골라 업데이트한다. 클릭 안에서 불러야 한다(파일 고르기 창) */
-function updFromFile() {
-  const input = h('input', { type: 'file', accept: '.html,.htm,text/html', hidden: true })
-  input.addEventListener('cancel', () => input.remove())
-  input.addEventListener('change', async () => {
-    const f = input.files && input.files[0]
-    input.remove()
-    if (!f || UPD.busy) return
-    let html, version
-    try { html = await f.text(); version = updCheckHtml(html) } catch (err) { toast(tt('{name}: {error}', { name: f.name, error: err.message }), 5000); return }
-    const newer = verCmp(version, APP_VERSION) > 0, mode = updMode()
-    const v = await modal({ title: newer ? tt('받은 파일로 업데이트') : tt('같거나 낮은 버전입니다'), body: h('div', null,
-      h('p', null, tt('지금 버전 {current} → 고른 파일 {version}', { current: APP_VERSION, version })),
-      h('p', { class: 'x-note' }, updModeNote(mode))),
-    actions: [{ label: tt('취소'), value: null }, { label: mode === 'download' ? tt('새 버전 내려받기') : newer ? tt('업데이트') : tt('그래도 바꾸기'), value: 'go', primary: newer, danger: !newer }] })
-    if (v !== 'go' || UPD.busy) return
-    if (mode === 'connect' && !(await updConnect())) return
-    UPD.busy = true
-    return updInstall(html, version)
-  })
-  document.body.append(input)
-  input.click()
-}
-
-// ---- 바꾸기 ----
-/** 새 앱(html)에 지금 문서를 담아 연결된 파일에 쓰거나 내려받는다. UPD.busy 를 켠 채로 부르고, 여기서 끈다 */
-async function updInstall(html, version) {
-  try {
-    if (updMode() !== 'file') {
-      hideToast()
-      downloadHtml(await docOutData(docOut(html, S.doc)))
-      await modal({ title: tt('새 버전을 내려받았습니다'), body: h('div', null,
-        h('p', null, tt('내려받은 파일에 지금 문서와 새 버전({version}) 앱이 함께 들어 있습니다.', { version })),
-        h('p', null, S.detached ? tt('내려받은 파일을 열어 새 문서를 이어서 쓰세요.') : tt('지금 열려 있는 파일을 내려받은 파일로 바꾼 뒤 그 파일을 여세요.'))) })
-      return
-    }
-    const handle = F.handle
-    await updWrite(html)
-    // 이 페이지 자신의 파일에 썼으면 다시 열어 새 앱을 띄운다(서버의 파일은 언제나 이 페이지의 주소다). 새 문서가 쓰는 파일은 이 페이지의 파일이 아니다
-    if (!S.detached && !handle.davTarget && (handle.dav || (handle.name === FILE_NAME && location.protocol === 'file:'))) {
-      toast(tt('새 버전({version})으로 다시 엽니다…', { version }), 10000)
-      if (dirty()) draftPut() // 쓰는 사이 들어온 변경: 다시 열면 복구를 묻는다
-      S.reloading = true // 떠나기 확인(beforeunload)을 건너뛴다
-      location.reload()
-    } else {
-      hideToast()
-      await modal({ title: tt('새 버전으로 바꿨습니다'), body: tt('{name}을(를) 새 버전({version})으로 바꿨습니다. 그 파일을 다시 열면 새 버전이 실행됩니다.', { name: handle.name, version }) })
-    }
+    const a = h('a', { href: URL.createObjectURL(new Blob([html], { type: 'text/html' })), download: 'offidia.html' })
+    document.body.append(a); a.click(); a.remove()
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+    hideToast()
+    toast('Baixado: offidia.html ' + info.version + '. Abra o novo arquivo no lugar do atual.', 7000)
   } catch (err) {
     hideToast()
-    void updFailed(err)
-  } finally { UPD.busy = false }
-}
-/** 연결된 로컬 파일(또는 서버의 이 파일) 전체를 새 앱 + 지금 문서로 쓴다. 저장 엔진(sync-file.js)과 같은 줄(diskTask)에 서서 같은 규칙을 따른다 */
-async function updWrite(html) {
-  endRun()
-  if (dirty()) await flush()
-  return diskTask(async () => {
-    const handle = F.handle
-    if (!handle || handle.cloud) throw updError('NotConnected', tt('연결된 파일이 없습니다'))
-    if (F.conflict) throw updError('Conflict', tt('파일과의 충돌을 먼저 해결하세요'))
-    const changed = () => updError('Changed', tt('파일이 다른 곳에서 바뀌었습니다. 바뀐 내용을 불러온 뒤 다시 시도하세요.'))
-    const rev = S.rev, o = docOut(html, S.doc), out = await docOutData(o) // 큰 문서는 Blob(core-fileformat.js)
-    let after
-    if (handle.save) { // 서버: "마지막으로 본 버전일 때만" 쓴다(sync-dav.js)
-      try { after = await handle.save(out, F.stamp) } catch (err) { throw err && err.name === 'ConflictError' ? changed() : err }
-    } else {
-      if (!sameStamp(F.stamp, await handle.getFile())) throw changed()
-      const w = await handle.createWritable()
-      try { await w.write(out) } catch (err) { try { await w.abort() } catch { /* 무시 */ } throw err }
-      await w.close()
-      after = await handle.getFile()
-    }
-    if (F.handle !== handle) return
-    F.shell = o.shell
-    F.stamp = F.seen = stampOf(after)
-    F.lastBody = o.body
-    F.lastAssets = o.lastAssets
-    F.size = o.size
-    F.error = null
-    F.savedAt = new Date()
-    if (S.rev === rev) { S.savedRev = rev; F.firstPending = 0; clearDraft() }
-  }).finally(renderStatus)
-}
-async function updFailed(err) {
-  console.warn('[offidia] 업데이트 실패', err)
-  const v = await modal({ title: tt('업데이트하지 못했습니다'), body: h('div', null,
-    h('p', null, (err && err.message) || String(err)),
-    h('p', null, tt('릴리즈 페이지에서 offidia.html을 내려받은 뒤 “받은 파일로…”를 눌러 그 파일을 고르면 같은 방법으로 업데이트합니다.'))),
-  actions: [{ label: tt('닫기'), value: null }, { label: tt('릴리즈 페이지 열기'), value: 'page' }, { label: tt('받은 파일로…'), value: 'file', primary: true }] })
-  if (v === 'page') window.open((UPD.info && UPD.info.url) || UPDATE_PAGE, '_blank', 'noopener')
-  if (v === 'file') updFromFile()
+    toast(err.message || String(err), 6000)
+  } finally { clearTimeout(timer); UPD.busy = false }
 }
