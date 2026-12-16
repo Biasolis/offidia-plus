@@ -6,7 +6,7 @@
 // · Verificação: api.github.com releases/latest (sem login), no máximo a cada 12 h; o resultado fica em localStorage.
 // · Download: o arquivo da tag do release em raw.githubusercontent.com (tools/release.mjs publica esse arquivo na tag).
 const UPDATE_REPO = 'Biasolis/offidia-plus' // GitHub 저장소(소유자/이름). Publish 도 이 줄을 읽어 릴리즈할 곳을 정한다
-const UPDATE_KEY = 'offidia:update' // 마지막 확인 { at, tag, version, name, notes, url, published } · 릴리즈가 없으면 { at, none: true }
+const UPDATE_KEY = 'offidia-plus:update' // 마지막 확인 { at, tag, version, name, notes, url, published } · 릴리즈가 없으면 { at, none: true }
 const UPDATE_AUTO_KEY = 'offidia:update-auto' // true | false. 없으면 켜짐(자동화 브라우저는 꺼짐)
 const UPDATE_EVERY = 12 * 3600e3 // 자동 확인 간격
 const UPDATE_RETRY = 30 * 60e3 // 확인이 네트워크에서 실패했을 때 다시 해 보기까지
@@ -38,14 +38,14 @@ function updError(name, message) { const e = new Error(message); e.name = name; 
 // ---- 확인 ----
 function updInit() {
   const saved = lsGet(UPDATE_KEY, null)
-  UPD.info = isObj(saved) ? saved : null
+  UPD.info = isObj(saved) && saved.repo === UPDATE_REPO ? saved : null // só vale o que foi verificado neste repositório
   renderUpdateBadge()
   updSchedule()
   // 같은 저장소를 쓰는 다른 창(다른 offidia 파일)이 확인한 결과도 배지에 반영한다
   addEventListener('storage', (e) => {
     if (e.key !== UPDATE_KEY) return
     const v = lsGet(UPDATE_KEY, null)
-    UPD.info = isObj(v) ? v : null
+    UPD.info = isObj(v) && v.repo === UPDATE_REPO ? v : null
     renderUpdateBadge()
   })
 }
@@ -89,7 +89,7 @@ function updCheck({ manual = false } = {}) {
   })().finally(() => { UPD.checking = null })
   return UPD.checking
 }
-function updSave(info) { UPD.info = info; lsSet(UPDATE_KEY, info); renderUpdateBadge() }
+function updSave(info) { UPD.info = { ...info, repo: UPDATE_REPO }; lsSet(UPDATE_KEY, UPD.info); renderUpdateBadge() }
 /** ⋯ 메뉴 › 업데이트 확인 */
 async function updManualCheck() {
   toast(tt('새 버전을 확인하는 중…'), 20000)

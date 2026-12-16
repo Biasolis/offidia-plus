@@ -1,7 +1,14 @@
 // ---- Início --------------------------------------------------------------------
 // O app abre vazio: o conteúdo só existe quando um cofre é aberto (vault.js). Enquanto isso, a tela de boas-vindas
 // cobre a interface e pede para criar ou abrir um cofre.
+/** Remove restos do app original gravados no armazenamento compartilhado de arquivos file:// (verificação de versão, nuvem, WebDAV, rascunhos). */
+function purgeLegacyStorage() {
+  try {
+    for (const k of Object.keys(localStorage)) if (/^offidia:(update$|cloud|dav|draft:|mode:)/.test(k)) localStorage.removeItem(k)
+  } catch { /* armazenamento indisponível */ }
+}
 function boot() {
+  purgeLegacyStorage()
   const home = newPage('')
   S.doc = normalizeDoc({ format: FORMAT, version: 1, docId: 'sem-cofre', title: 'offidia', home: home.id, modified: nowIso(), pages: [home] })
   S.expanded = new Set([S.doc.home])
