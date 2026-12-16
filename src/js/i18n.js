@@ -18,9 +18,7 @@ const UI_LANG = (() => {
   if (saved && UI_LANGS[saved]) return saved
   const pageDefault = document.documentElement.dataset.defaultUiLang
   if (pageDefault && Object.hasOwn(UI_LANGS, pageDefault)) return pageDefault
-  const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map((l) => String(l).toLowerCase())
-  for (const l of prefs) { const base = l.split('-')[0]; if (UI_LANGS[base]) return base }
-  return 'en'
+  return 'pt' // o padrão do offidia-plus é o português; o inglês fica disponível no menu (Idioma)
 })()
 const UI_LOCALE = { en: 'en-US', pt: 'pt-BR' }[UI_LANG] || 'en-US'
 document.documentElement.lang = UI_LANG

@@ -354,7 +354,7 @@ const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve
 if (isMain) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
   const args = process.argv.slice(2)
-  const opt = { src: path.join(root, 'src'), check: false, sync: false, all: false, merge: null, missing: null, mergeDemo: null, missingDemo: null }
+  const opt = { src: path.join(root, 'src'), check: false, sync: false, all: false, merge: null, overwrite: false, missing: null, mergeDemo: null, missingDemo: null }
   for (let i = 0; i < args.length; i++) {
     const a = args[i]
     if (a === '--check') opt.check = true
@@ -362,6 +362,7 @@ if (isMain) {
     else if (a === '--all') opt.all = true
     else if (a === '--src') opt.src = path.resolve(args[++i])
     else if (a === '--missing') opt.missing = args[++i]
+    else if (a === '--overwrite') opt.overwrite = true
     else if (a === '--merge') { opt.merge = { lang: args[++i], files: [] }; while (args[i + 1] && !args[i + 1].startsWith('--')) opt.merge.files.push(args[++i]) }
     else if (a === '--missing-demo') opt.missingDemo = args[++i]
     else if (a === '--merge-demo') { opt.mergeDemo = { lang: args[++i], files: [] }; while (args[i + 1] && !args[i + 1].startsWith('--')) opt.mergeDemo.files.push(args[++i]) }
@@ -407,6 +408,7 @@ if (isMain) {
       for (const [k, v] of Object.entries(frag)) {
         if (v == null || v === '') continue
         const cur = cat.dict[k]
+        if (cur != null && JSON.stringify(cur) !== JSON.stringify(v) && opt.overwrite) { cat.dict[k] = v; added++; continue }
         if (cur != null && JSON.stringify(cur) !== JSON.stringify(v)) { console.log(`겹침(그대로 둠): ${JSON.stringify(k)}: ${JSON.stringify(cur)} ↔ ${JSON.stringify(v)} (${path.basename(f)})`); continue }
         if (cur == null) { cat.dict[k] = v; added++ }
       }
